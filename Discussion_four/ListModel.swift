@@ -5,16 +5,22 @@
 //  Created by Dylan Chhum on 2/27/25.
 //
 import SwiftUI
+import SwiftData
 
-@Observable
-class ListItem: Identifiable {
-    let id: UUID
+//Explain why no observable and identify 
+@Model
+class ListItem {
+    @Attribute(.unique) var id: UUID
     var text: String
     var isComplete: Bool
-    
-    init(id: UUID = UUID() , text: String, isComplete: Bool = false ) {
+
+    //explain
+    @Relationship var tags: [Tag]?
+
+    init(id: UUID = UUID() , text: String, isComplete: Bool = false, tags: [Tag]? = nil) {
         self.id = id
         self.text = text
         self.isComplete = isComplete
+        self.tags = tags
     }
 }

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct Discussion_fourApp: App {
@@ -13,5 +14,6 @@ struct Discussion_fourApp: App {
         WindowGroup {
             ListView()
         }
+        .modelContainer(for: [ListItem.self, Tag.self])
     }
 }
